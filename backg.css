@@ -1,0 +1,41 @@
+body{
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+background: #bf8ca3;
+background: radial-gradient(circle, rgba(191, 140, 163, 1) 0%, rgba(148, 187, 233, 1) 100%);
+}
+
+/* Resume main container */
+.body{
+  padding: 1rem;
+}
+.resume {
+  width: 800px;
+  margin: 50px auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+ #ro{
+            color: green;
+            text-align: center;
+        }
+        #aboutwala{
+           color: rgb(215, 215, 222);
+
+        }
+        .bum{
+
+            border: solid green 2px;
+          }
+.img-gradient{
+  background: #545475;
+background: linear-gradient(90deg, rgba(84, 84, 117, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+width: 75vw;
+}
+a{
+  text-decoration: none;
+}
