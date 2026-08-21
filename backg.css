@@ -1,41 +1,246 @@
-body{
-  margin: 0;
-  padding: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-background: #bf8ca3;
-background: radial-gradient(circle, rgba(191, 140, 163, 1) 0%, rgba(148, 187, 233, 1) 100%);
+* {
+    box-sizing: border-box;
 }
 
-/* Resume main container */
-.body{
-  padding: 1rem;
-}
-.resume {
-  width: 800px;
-  margin: 50px auto;
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 40px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    background: radial-gradient(
+        circle,
+        rgba(191, 140, 163, 1) 0%,
+        rgba(148, 187, 233, 1) 100%
+    );
+
+    overflow-x: hidden;
 }
 
- #ro{
-            color: green;
-            text-align: center;
-        }
-        #aboutwala{
-           color: rgb(215, 215, 222);
-
-        }
-        .bum{
-
-            border: solid green 2px;
-          }
-.img-gradient{
-  background: #545475;
-background: linear-gradient(90deg, rgba(84, 84, 117, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
-width: 75vw;
+.body {
+    padding: 20px;
 }
-a{
-  text-decoration: none;
+   /* MAIN HEADING */
+#ro {
+    color: green;
+    text-align: center;
+}
+
+
+
+   /* ABOUT ME GRADIENT BOX */
+
+
+.img-gradient {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+
+    padding: 20px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(84, 84, 117, 1) 0%,
+        rgba(9, 9, 121, 1) 35%,
+        rgba(0, 212, 255, 1) 100%
+        
+    );
+    border: 2px solid green;
+    border-radius: 10px;
+}
+
+
+
+   /* ABOUT TABLE */
+
+.bum {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.bum td {
+    padding: 15px;
+    vertical-align:left;
+}
+   /* ABOUT IMAGE */
+
+.bum img {
+    display: block;
+
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+
+    margin: auto;
+}
+
+
+
+   /* ABOUT TEXT  */
+
+#aboutwala {
+    color: rgb(244, 244, 246);
+
+    font-size: 18px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+a {
+    text-decoration: none;
+}
+
+   /* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .body {
+        padding: 12px;
+    }
+
+    #ro {
+        font-size: 26px;
+    }
+
+    .img-gradient {
+        width: 100%;
+        padding: 12px;
+        margin: 20px auto;
+    }
+
+    /* for the table, we will make it display as block elements for better stacking on smaller screens. This will make each row and cell take up the full width of the container, making it easier to read on mobile devices. */
+
+    .bum,
+    .bum tbody,
+    .bum tr,
+    .bum td {
+        display: block;
+        width: 100%;
+    }
+
+    .bum {
+        border: 2px solid green;
+    }
+
+    .bum td {
+        padding: 10px;
+    }
+
+    .bum img {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+    }
+
+    #aboutwala {
+        font-size: 16px;
+        line-height: 1.6;
+        text-align: left;
+    }
+}
+
+   /* SMALL PHONES */
+
+@media (max-width: 480px) {
+
+    .body {
+        padding: 8px;
+    }
+
+    #ro {
+        font-size: 22px;
+    }
+
+    .img-gradient {
+        padding: 8px;
+    }
+
+    .bum td {
+        padding: 8px;
+    }
+
+    #aboutwala {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+}
+
+
+
+
+
+   /* HOVER SHEEN EFFECT */
+
+/* Image hover */
+.bum td:first-child {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.bum td:first-child::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.bum td:first-child:hover::after {
+    left: 150%;
+}
+
+
+/* Image itself */
+.bum img {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.bum img:hover {
+    transform: scale(1.03);
+    filter: brightness(1.08);
+}
+
+
+/* About text hover */
+#aboutwala {
+    position: relative;
+    transition: 
+        transform 0.3s ease,
+        text-shadow 0.3s ease;
+    cursor: default;
+}
+
+#aboutwala:hover {
+    transform: translateY(-2px);
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+   /* img hover */
+
+.img-gradient {
+    transition: 0.5s;
+}
+
+.img-gradient:hover {
+    transform: scale(1.03);
 }
