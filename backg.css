@@ -244,3 +244,62 @@ a {
 .img-gradient:hover {
     transform: scale(1.03);
 }
+
+
+
+
+
+.bum {
+    display: flex;
+    flex-wrap: nowrap;   /* stack kabhi nahi hoga */
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.bum .photo-col {
+    flex: 0 0 auto;
+}
+
+.bum .photo-col img {
+    width: 200px;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.bum .text-col {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Mobile - photo aur text chhote ho jayenge, par side-by-side hi rahenge */
+@media (max-width: 600px) {
+    .bum {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .bum .photo-col img {
+        width: 70px;
+        height: 78px;
+    }
+
+    #aboutwala {
+        font-size: 0.6rem;
+        line-height: 1.3;
+    }
+}
+
+@media (max-width: 400px) {
+    .bum .photo-col img {
+        width: 100px;
+        height: 120px;
+        border-radius: 10px;
+        border-color: black2px;
+    }
+
+    #aboutwala {
+        font-size: 0.5rem;
+        line-height: 1.2;
+    }
+}
